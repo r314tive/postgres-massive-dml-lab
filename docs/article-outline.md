@@ -205,6 +205,7 @@ Use the repository as a live master class/demo script.
 Repository support:
 
 - `docs/demo-script.md`
+- `docs/demo-workspace.md`
 
 ## 15. Summary
 

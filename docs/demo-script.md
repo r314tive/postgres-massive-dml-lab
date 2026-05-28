@@ -2,6 +2,10 @@
 
 This is a short flow for showing why massive DML needs committed batches.
 
+For a more practical workspace-style guide with custom row counts, harsh noisia
+presets, generated SQL review, logs, and stop/resume, see
+`docs/demo-workspace.md`.
+
 ## 1. Run The Verified Lab
 
 ```bash

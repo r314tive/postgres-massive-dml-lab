@@ -118,6 +118,15 @@ NOISIA_DURATION=120 NOISIA_JOBS=2 make noisia-wait
 - `docs/demo-script.md`  
   Step-by-step flow for a live explanation or master class.
 
+- `docs/demo-workspace.md`
+  Practical workspace guide for generating N rows, running noisia, reviewing
+  generated SQL, executing batches, and collecting logs.
+
+- `docs/pg-utility-workbench.md`
+  Long-lived local PostgreSQL workbench for testing PostgreSQL utilities against
+  synthetic data, generated batch files, monitoring queries, and background
+  noisia pressure.
+
 - `docs/noisia-demo.md`
   Optional noisy workload demo using `lesovsky/noisia`.
 
