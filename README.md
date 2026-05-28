@@ -7,6 +7,51 @@ This repository is intentionally a lab, not a production migration package. It
 creates synthetic tables from scratch, loads deterministic data, and proves the
 examples with real PostgreSQL transactions.
 
+Core idea:
+
+```text
+The safe unit of work is a committed batch, not a loop iteration.
+```
+
+The primary path is generated SQL:
+
+```text
+generate -> review -> run with psql -> log -> monitor -> stop/resume -> validate
+```
+
+## Quick Paths
+
+Verify everything with a temporary local PostgreSQL cluster:
+
+```bash
+make test-local
+```
+
+Start a Docker lab and open `psql`:
+
+```bash
+make docker-reset
+make psql
+```
+
+Prepare a larger demo with generated UPDATE and DELETE batch files:
+
+```bash
+make demo-prepare BATCH_SIZE=10000 SLEEP_SECONDS=0.1
+```
+
+Start a long-lived PostgreSQL workbench for external utility tests:
+
+```bash
+make pg-workbench-up
+```
+
+Connection URL:
+
+```text
+postgres://postgres:postgres@127.0.0.1:55432/massive_dml_lab?sslmode=disable
+```
+
 ## What It Demonstrates
 
 - Why the safe unit of work is a committed batch.
@@ -84,6 +129,23 @@ Optional noisy workload demo:
 NOISIA_DURATION=120 NOISIA_JOBS=2 make noisia-wait
 ```
 
+## Main Documentation
+
+- `docs/generated-first-runbook.md`
+  Operational runbook. Generated SQL is the primary path; procedures are the
+  secondary path.
+
+- `docs/demo-workspace.md`
+  Practical demo space for custom row counts, generated SQL review, noisia
+  pressure, logs, and stop/resume.
+
+- `docs/pg-utility-workbench.md`
+  Long-lived PostgreSQL workbench for testing external PostgreSQL utilities.
+
+- `docs/production-checklist.md`
+  Production-oriented pre-check, monitoring, resume, and post-operation
+  checklist.
+
 ## Repository Layout
 
 - `sql/00_setup.sql`  
@@ -118,25 +180,8 @@ NOISIA_DURATION=120 NOISIA_JOBS=2 make noisia-wait
 - `docs/demo-script.md`  
   Step-by-step flow for a live explanation or master class.
 
-- `docs/demo-workspace.md`
-  Practical workspace guide for generating N rows, running noisia, reviewing
-  generated SQL, executing batches, and collecting logs.
-
-- `docs/pg-utility-workbench.md`
-  Long-lived local PostgreSQL workbench for testing PostgreSQL utilities against
-  synthetic data, generated batch files, monitoring queries, and background
-  noisia pressure.
-
 - `docs/noisia-demo.md`
   Optional noisy workload demo using `lesovsky/noisia`.
-
-- `docs/generated-first-runbook.md`
-  Main operational runbook. It treats generated SQL as the primary production
-  maintenance approach and procedures as the secondary approach.
-
-- `docs/production-checklist.md`  
-  Production-oriented pre-check, monitoring, resume, and post-operation
-  checklist.
 
 - `docs/when-not-to-use-row-delete.md`  
   Notes on partition detach/drop, rebuild/swap, and cases where row-by-row
