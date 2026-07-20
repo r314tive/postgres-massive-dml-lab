@@ -1,4 +1,18 @@
-# PostgreSQL Massive DML Lab
+# Moved to postgres-experiment-workbench
+
+Development has moved to the versioned `massive-dml` profile in
+[`postgres-experiment-workbench`](https://github.com/r314tive/postgres-experiment-workbench/tree/v0.1.37/profiles/massive-dml).
+
+- Current release: [`postgres-experiment-workbench` v0.1.37](https://github.com/r314tive/postgres-experiment-workbench/releases/tag/v0.1.37)
+- Final standalone source: [`postgres-massive-dml-lab` v0.1.0](https://github.com/r314tive/postgres-massive-dml-lab/tree/v0.1.0)
+
+This repository is retained as a read-only historical reference so existing
+pinned links, Slack discussions, and documentation continue to resolve. New
+experiments, fixes, and documentation belong in the workbench profile.
+
+---
+
+# PostgreSQL Massive DML Lab (historical)
 
 Reproducible PostgreSQL environment for showing and testing production-safe
 massive `UPDATE` and `DELETE` patterns.
